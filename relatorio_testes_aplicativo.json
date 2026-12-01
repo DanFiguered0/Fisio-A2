@@ -1,0 +1,98 @@
+{
+  "aplicativo": "FisioPrep — Estudos de Fisiologia",
+  "versao": "1.0.0",
+  "data_geracao": "2026-12-01",
+  "banco": {
+    "questoes": 212,
+    "identificadores_unicos": 212,
+    "originais_nao_ineditas": 151,
+    "ineditas": 61,
+    "objetivas": 198,
+    "discursivas": 14,
+    "alternativas_fundamentadas": 922,
+    "alternativas_ineditas": 244,
+    "por_origem": {
+      "A2_1": 10,
+      "A2_2": 11,
+      "ADIC": 3,
+      "ED": 9,
+      "INED": 61,
+      "LIV": 118
+    }
+  },
+  "recursos_visuais": {
+    "recursos_inventariados": 98,
+    "arquivos_no_zip": 98,
+    "questoes_com_recursos_visuais": 74,
+    "questoes_com_imagem_obrigatoria": 24,
+    "questoes_com_recurso_obrigatorio_incluindo_tabela": 56,
+    "questoes_com_recurso_de_fundamentacao": 20,
+    "referencias_visuais_nao_documentais": 93,
+    "caminhos_quebrados": [],
+    "duplicidades_binarias": 0,
+    "integridade_zip_recursos": true
+  },
+  "testes_automatizados": {
+    "json_parseado": true,
+    "gabarito_unico_e_correspondente_em_objetivas": true,
+    "questoes_com_inconsistencia_objetiva": [],
+    "node_check_app_js": true,
+    "node_check_service_workers": true,
+    "http_smoke_test": {
+      "executado": true,
+      "rotas_testadas": [
+        "/",
+        "/index.html",
+        "/styles.css",
+        "/app.js",
+        "/manifest.webmanifest",
+        "/sw.js",
+        "/data/questoes.json",
+        "/assets/visuais/ineditas/renal/INED-057_resolucao.png",
+        "/assets/tabelas/A2-2-011.json"
+      ],
+      "resultado": "HTTP 200 em todas as rotas verificadas"
+    },
+    "zip_app_integridade": {
+      "integral": true,
+      "github_pages": true,
+      "observacao": "Arquivos ZIP submetidos ao teste de integridade após a geração; nenhum membro corrompido."
+    }
+  },
+  "funcionalidades_implementadas": [
+    "painel de progresso real, com primeira tentativa, última tentativa e acumulado",
+    "banco completo e modos LIV, provas A2-1/A2-2, inéditas e estudos dirigidos",
+    "filtros por conteúdo e dificuldade",
+    "questões com imagens, recursos obrigatórios, complementares, gráficos/curvas, esquemas, tabelas e fundamentação (classificação heurística quando o metadado não especifica tipo)",
+    "questões de cálculo por termos identificadores",
+    "revisão de erros: todos, recentes, recorrentes e por conteúdo",
+    "favoritos e marcação para revisão dentro de prova",
+    "questões discursivas, subitens e autoavaliação",
+    "tabela preenchível A2-2-011 com gabarito após submissão",
+    "modo estudo com fundamentação individual de alternativas",
+    "modo prova sem feedback até finalizar, com alteração de respostas e revisão posterior",
+    "simulado personalizado com filtros combinados e cronômetro informativo",
+    "ampliação de imagens e rolagem horizontal de tabelas",
+    "persistência local e retomada de sessão",
+    "exportação e importação do progresso",
+    "importação local de ZIP e armazenamento do banco/recursos no IndexedDB",
+    "PWA/Service Worker e cache da aplicação",
+    "versão GitHub Pages sem textos/imagens protegidos, com importação local"
+  ],
+  "testes_de_interacao_em_navegador": {
+    "executados": false,
+    "motivo": "O navegador Chromium automatizado do ambiente bloqueou a navegação local e file:// com ERR_BLOCKED_BY_ADMINISTRATOR. Não foi possível executar os fluxos de clique no navegador; a aplicação passou por validação estática, verificação de sintaxe e smoke test HTTP."
+  },
+  "offline": {
+    "implementado": "Service Worker; versão integral tenta armazenar o shell, JSON e recursos. Versão pública armazena shell; o banco importado fica em IndexedDB.",
+    "validado_em_navegador": false
+  },
+  "limitacoes": [
+    "Teste de interação e PWA offline não puderam ser executados no navegador deste ambiente; verificar no celular após publicar/executar.",
+    "A importação ZIP requer navegador moderno com suporte a DecompressionStream (deflate-raw).",
+    "A discursiva usa autoavaliação orientada, não correção semântica automática.",
+    "O temporizador é informativo e não interfere na pontuação.",
+    "O progresso fica no navegador/dispositivo e não sincroniza entre dispositivos.",
+    "Autorização pública dos textos e imagens originais não verificada; a versão pública contém apenas o shell do aplicativo."
+  ]
+}
